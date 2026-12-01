@@ -1,7 +1,7 @@
 # Agenten in VS Code mit Sprachmodellen von KI:connect.nrw
 
 Schritt-für-Schritt-Anleitungen, um in VS Code (GitHub Copilot Chat, Modus **Agent**) mit Sprachmodellen von
-**KI:connect.nrw** zu arbeiten und damit Google Colab oder Figma zu steuern. Für Lehrende und Studierende.
+**KI:connect.nrw** zu arbeiten und damit Google Colab oder Figma zu steuern.
 
 ## Wer kann das nutzen?
 
@@ -27,13 +27,17 @@ Benutzermenü. An anderen Hochschulen kann das abweichen.
 - Figma: auf macOS eingerichtet und erprobt (Stand 2026-11-24).
 - **Windows: in allen Anleitungen nicht getestet.**
 
-Die Zeichen in den Anleitungen: 📄 belegt durch eine Quelle, 🔎 selbst getestet, ❓ nicht getestet.
+Die Zeichen in den Anleitungen:
+
+- 📄 belegt durch eine Quelle
+- 🔎 selbst getestet
+- ❓ nicht getestet
 
 ## Hinweise
 
 - Den API-Schlüssel nie in Dateien, Chats oder Git-Repositories eintragen.
 - Die beschriebenen Dienste und Programme ändern sich. Angaben zu Menüs und Modellen können veralten.
-- Rückmeldungen und Korrekturen sind über die Issues dieses Repositorys willkommen.
+- Rückmeldungen und Korrekturen sind über die Issues dieses Repositorys willkommen. 😊
 - Dies ist eine persönliche Sammlung und keine offizielle Anleitung der TH Köln, von KI:connect.nrw, Google, Figma oder
   Microsoft.
 
