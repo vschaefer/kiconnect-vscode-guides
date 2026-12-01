@@ -1,0 +1,6 @@
+# Interne Arbeitsdateien
+/intern/
+/.github/
+
+# macOS
+.DS_Store
