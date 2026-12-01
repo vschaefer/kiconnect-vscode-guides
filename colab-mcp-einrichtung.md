@@ -145,8 +145,9 @@ Mit dem vollständigen Pfad ist man unabhängig davon, ob VS Code `uvx` selbst f
 5. Befehlspalette (macOS `Cmd+Shift+P`, Windows `Strg+Shift+P`) → **Developer: Reload Window**.
 
 Hinweise:
-- `.mcp.json` mit `mcpServers` gilt nur für diesen Ordner. Für alle Ordner nennt die Doku
-  `~/.copilot/mcp-config.json` mit demselben Format. 📄 [[7]](https://code.visualstudio.com/docs/agents/reference/mcp-configuration#_configuration-file)
+- Die `.mcp.json` gilt nur für den Projektordner, in dem sie liegt. Soll der Server in allen eigenen VS-Code-Projekten
+  verfügbar sein, gehört der Eintrag stattdessen in die Datei `~/.copilot/mcp-config.json` im Benutzerordner (gleiches
+  Format). 📄 [[7]](https://code.visualstudio.com/docs/agents/reference/mcp-configuration#_configuration-file)
 - `BROWSER` legt unter macOS fest, dass der Server Chrome öffnet, auch wenn ein anderer Browser Standard ist. 🔎
   Ohne diese Zeile öffnet er den Standardbrowser. Ob die Verbindung in Safari funktioniert, ist ❓ ungeprüft.
 - Unter Windows öffnet der Server den Standardbrowser ❓. Am besten Chrome als Standard einstellen.
