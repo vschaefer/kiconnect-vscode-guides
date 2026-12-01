@@ -18,7 +18,7 @@ Alle Schritte für **Windows** sind ❓ nicht getestet.
 
 | Baustein | Zweck |
 |---|---|
-| VS Code (getestet mit 1.147.0) | Custom-Endpoint-Modelle (BYOK) |
+| VS Code (getestet mit 1.147.0) | Custom-Endpoint-Modelle (BYOK, „Bring Your Own Key“: Modelle mit eigenem API-Schlüssel) |
 | KI:connect.nrw (`https://chat.kiconnect.nrw/api/v1`) | OpenAI-kompatible API mit mehreren Sprachmodellen, z. B. `openai-gpt5.5` |
 | KI:connect-API-Key | Persönlicher Schlüssel für die API (siehe 2.1) |
 
@@ -160,31 +160,18 @@ Hinweise zur JSON:
 
 ### 2.4 Hilfsmodelle für Hintergrundaufgaben setzen  📄
 
-📄 [[5]](https://code.visualstudio.com/docs/agent-customization/language-models#_change-the-model-for-utility-tasks), [[6]](https://code.visualstudio.com/blogs/2026/06/18/byok-vscode#_leveraging-utility-models), [[7]](https://github.com/microsoft/vscode/issues/324007)
+VS Code erledigt kleine Aufgaben im Hintergrund mit eigenen Hilfsmodellen. Das im Chat gewählte Modell gilt dafür nicht
+automatisch. Voreingestellt sind Copilot-Modelle, die folgenden Schritte stellen auf KI:connect um. 📄 [[5]](https://code.visualstudio.com/docs/agent-customization/language-models#_change-the-model-for-utility-tasks)
 
 1. Einstellungen öffnen (macOS `Cmd+,`, Windows `Strg+,`).
 2. Oben ins Suchfeld `Utility` eingeben.
-3. Bei **Chat: Utility Model** (`chat.utilityModel`) im Dropdown **GPT-5.4 mini (KI:connect)** auswählen.
-4. Bei **Chat: Utility Small Model** (`chat.utilitySmallModel`) ebenfalls **GPT-5.4 mini (KI:connect)**
-   auswählen.
-5. Bei **Chat: Byok Utility Model Default** (`chat.byokUtilityModelDefault`) **Main Agent Model** auswählen.
-
-Hinweise:
-- VS Code nutzt im Hintergrund kleine Modelle für Hilfsaufgaben wie Chat-Titel, Commit-Messages,
-  Umbenennungsvorschläge und Intent-Erkennung. Standardmäßig sind das eingebaute Copilot-Modelle.
-- Die VS-Code-Doku (Blog „Use your own language model key“) empfiehlt, beide Einstellungen auf ein
-  eigenes BYOK-Modell zu setzen.
-- Ist keines gesetzt, meldet VS Code laut einem GitHub-Issue den Fehler „No utility model is configured …
-  while the selected main model is BYOK“.
-- Das kleinere `openai-gpt5.4-mini` passt dafür besser als GPT-5.5. ❓
-  Hilfsweise geht auch **GPT-5.5 (KI:connect)**.
-- **Chat: Byok Utility Model Default** legt fest, welches Modell die Hilfsaufgaben verwenden, wenn im Chat ein eigenes
-  Modell (BYOK) gewählt ist. 📄 [[5]](https://code.visualstudio.com/docs/agent-customization/language-models#_configure-the-default-utility-model-for-byok-models) Werte: **None** (kein Modell), **Main Agent Model** (das im Chat gewählte Modell),
-  **GitHub Copilot** (Copilot-Hilfsmodelle, Voreinstellung).
-- Die Modelle aus den Schritten 3 und 4 haben Vorrang. 📄 [[5]](https://code.visualstudio.com/docs/agent-customization/language-models#_configure-the-default-utility-model-for-byok-models) Schritt 5 greift also nur, wenn dort nichts eingetragen ist.
-  **Main Agent Model** ist die Empfehlung dieser Anleitung, damit die Hilfsaufgaben auch dann beim KI:connect-Modell
-  bleiben. ❓
-- Bei einem Copilot-Modell im Chat hat die Einstellung keine Wirkung. 📄 [[5]](https://code.visualstudio.com/docs/agent-customization/language-models#_configure-the-default-utility-model-for-byok-models)
+3. Bei **Chat: Utility Model** (`chat.utilityModel`) im Dropdown **GPT-5.4 mini (KI:connect)** auswählen.\
+   Dieses Modell übernimmt allgemeine Hilfsaufgaben, z. B. Chat-Titel und Zusammenfassungen. 📄 [[5]](https://code.visualstudio.com/docs/agent-customization/language-models#_change-the-model-for-utility-tasks)
+4. Bei **Chat: Utility Small Model** (`chat.utilitySmallModel`) ebenfalls **GPT-5.4 mini (KI:connect)** auswählen.\
+   Dieses Modell übernimmt schnelle, kleine Aufgaben, z. B. Commit-Nachrichten und Umbenennungsvorschläge. 📄 [[5]](https://code.visualstudio.com/docs/agent-customization/language-models#_change-the-model-for-utility-tasks)
+5. Bei **Chat: Byok Utility Model Default** (`chat.byokUtilityModelDefault`) **Main Agent Model** auswählen.\
+   Das ist die Absicherung, falls in Schritt 3 oder 4 nichts eingetragen ist: Dann übernimmt das im Chat gewählte
+   KI:connect-Modell die Hilfsaufgaben. 📄 [[5]](https://code.visualstudio.com/docs/agent-customization/language-models#_configure-the-default-utility-model-for-byok-models)
 
 ### 2.5 Modell im Chat auswählen
 
@@ -233,5 +220,3 @@ Hinweise:
 - [4] Modellliste: eigener Aufruf von `GET /api/v1/models` (Stand 2026-11-24, siehe 2.2)
 - [5] Language models, „Change the model for utility tasks“ – https://code.visualstudio.com/docs/agent-customization/language-models#_change-the-model-for-utility-tasks
   und „Configure the default utility model for BYOK models“ – https://code.visualstudio.com/docs/agent-customization/language-models#_configure-the-default-utility-model-for-byok-models
-- [6] Use your own language model key in VS Code (Blog), „Leveraging utility models“ – https://code.visualstudio.com/blogs/2026/06/18/byok-vscode#_leveraging-utility-models
-- [7] GitHub-Issue #324007 „No utility model is configured … BYOK“ – https://github.com/microsoft/vscode/issues/324007
