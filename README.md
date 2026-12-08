@@ -5,9 +5,9 @@ Schritt-für-Schritt-Anleitungen, um in VS Code (GitHub Copilot Chat, Modus **Ag
 
 ## Wer kann das nutzen?
 
-Benötigt wird ein API-Schlüssel von KI:connect.nrw. Laut [THKI Chat](https://lehrpfade.th-koeln.de/thki-chat) (zuletzt
-aktualisiert September 2026) ist die Schlüsselverwaltung an der TH Köln testweise für Hochschulbeschäftigte
-freigeschaltet, für Studierende noch nicht. Ob sie im eigenen Konto verfügbar ist, zeigt sich nach der Anmeldung im
+Benötigt wird ein API-Schlüssel von KI:connect.nrw. An der TH Köln können Beschäftigte und Studierende ihn selbst
+erstellen (geprüft 2026-12-08; die Seite [THKI Chat](https://lehrpfade.th-koeln.de/thki-chat) nennt noch den Testbetrieb
+nur für Beschäftigte). Ob die Schlüsselverwaltung im eigenen Konto verfügbar ist, zeigt sich nach der Anmeldung im
 Benutzermenü. An anderen Hochschulen kann das abweichen.
 
 ## Anleitungen

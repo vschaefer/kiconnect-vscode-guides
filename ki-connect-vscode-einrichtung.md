@@ -28,9 +28,9 @@ Alle Schritte für **Windows** sind ❓ nicht getestet.
 
 ### 2.1 API-Key (virtueller Schlüssel) erstellen  📄
 
-📄 [[1]](https://lehrpfade.th-koeln.de/thki-chat) Die Schlüsselverwaltung ist laut dieser Quelle für
-Hochschulbeschäftigte freigeschaltet (Testbetrieb), nicht für Studierende. Ob sie im eigenen Konto verfügbar ist, zeigt
-sich nach der Anmeldung im Benutzermenü (Schritte 2 und 3).
+An der TH Köln können Beschäftigte und Studierende Schlüssel erstellen. 🔎 (geprüft 2026-12-08; die Seite
+📄 [[1]](https://lehrpfade.th-koeln.de/thki-chat) nennt noch den Testbetrieb nur für Beschäftigte.) Ob die
+Schlüsselverwaltung im eigenen Konto verfügbar ist, zeigt sich nach der Anmeldung im Benutzermenü (Schritte 2 und 3).
 
 1. Im Browser bei KI:connect.nrw anmelden: `https://ki.th-koeln.de` (Login mit der Campus-ID)
    bzw. `https://chat.kiconnect.nrw/` mit Auswahl der Hochschule.
