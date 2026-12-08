@@ -6,6 +6,10 @@ Stand: 2026-12-01. Ziel: In VS Code (Copilot Chat, Modus **Agent**) mit einem Sp
 
 Voraussetzung: Die Sprachmodelle sind nach der [KI:connect-Anleitung](ki-connect-vscode-einrichtung.md) eingerichtet.
 
+Alternative für Studierende: GitHub Copilot nach der
+[Copilot-Anleitung für Studierende](copilot-studierende-einrichtung.md) einrichten. Dann überall, wo diese Anleitung
+**GPT-5.5 (KI:connect)** nennt, im Chat das Modell **Auto** wählen. ❓ Mit Copilot Student nicht getestet.
+
 Legende:
 - 📄 `[n]` laut Dokumentation oder anderer Quelle, die Zahl verweist auf den Eintrag unter „Quellen“
 - 🔎 selbst getestet oder geprüft (2026-12-01, macOS, Chrome, VS Code 1.147.0, Copilot-Harness)

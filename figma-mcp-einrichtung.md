@@ -6,6 +6,10 @@ um Styleguides, Pattern-Bibliotheken und Designs in Figma zu erstellen.
 
 Voraussetzung: Die Sprachmodelle sind nach der [KI:connect-Anleitung](ki-connect-vscode-einrichtung.md) eingerichtet.
 
+Alternative für Studierende: GitHub Copilot nach der
+[Copilot-Anleitung für Studierende](copilot-studierende-einrichtung.md) einrichten. Dann überall, wo diese Anleitung
+**GPT-5.5 (KI:connect)** nennt, im Chat das Modell **Auto** wählen. ❓ Mit Copilot Student nicht getestet.
+
 Legende:
 - 📄 `[n]` laut Dokumentation, die Zahl verweist auf den Eintrag unter „Quellen“
 - ❓ nicht verifiziert bzw. nicht getestet

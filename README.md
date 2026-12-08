@@ -1,7 +1,8 @@
 # Agenten in VS Code mit Sprachmodellen von KI:connect.nrw
 
 Schritt-für-Schritt-Anleitungen, um in VS Code (GitHub Copilot Chat, Modus **Agent**) mit Sprachmodellen von
-**KI:connect.nrw** zu arbeiten und damit Google Colab oder Figma zu steuern.
+**KI:connect.nrw** zu arbeiten und damit Google Colab oder Figma zu steuern. Für Studierende gibt es als Alternative eine
+Anleitung für GitHub Copilot (kostenloser Plan Copilot Student).
 
 ## Wer kann das nutzen?
 
@@ -15,16 +16,19 @@ Benutzermenü. An anderen Hochschulen kann das abweichen.
 | Anleitung | Inhalt | Voraussetzung |
 |---|---|---|
 | [KI:connect](ki-connect-vscode-einrichtung.md) | Sprachmodelle über KI:connect.nrw in VS Code einrichten | API-Schlüssel |
-| [Google Colab](colab-mcp-einrichtung.md) | Google Colab über den Colab-MCP-Server steuern | KI:connect-Anleitung |
-| [Figma](figma-mcp-einrichtung.md) | Figma über den Figma-MCP-Server steuern | KI:connect-Anleitung |
+| [Copilot für Studierende](copilot-studierende-einrichtung.md) | Alternative für Studierende: GitHub Copilot Student beantragen und in VS Code nutzen | Hochschul-E-Mail, Studiennachweis |
+| [Google Colab](colab-mcp-einrichtung.md) | Google Colab über den Colab-MCP-Server steuern | KI:connect- oder Copilot-Anleitung |
+| [Figma](figma-mcp-einrichtung.md) | Figma über den Figma-MCP-Server steuern | KI:connect- oder Copilot-Anleitung |
 
 1. Die KI:connect-Anleitung vollständig durchgehen, bis die Testfrage in 2.5 beantwortet wird.
+   Alternativ für Studierende: die Copilot-Anleitung bis zur Testfrage in 3.3.
 2. Danach je nach Bedarf die Colab- oder die Figma-Anleitung.
 
 ## Stand
 
 - KI:connect und Colab: auf macOS vollständig durchlaufen (2026-12-01).
 - Figma: auf macOS eingerichtet und erprobt (Stand 2026-11-24).
+- Copilot für Studierende: Entwurf (2026-12-08), noch nicht mit Studierenden durchlaufen.
 - **Windows: in allen Anleitungen nicht getestet.**
 
 Die Zeichen in den Anleitungen:
@@ -39,7 +43,7 @@ Die Zeichen in den Anleitungen:
 - Die beschriebenen Dienste und Programme ändern sich. Angaben zu Menüs und Modellen können veralten.
 - Rückmeldungen und Korrekturen sind über die Issues dieses Repositorys willkommen. 😊
 - Dies ist eine persönliche Sammlung und keine offizielle Anleitung der TH Köln, von KI:connect.nrw, Google, Figma oder
-  Microsoft.
+  Microsoft (GitHub).
 
 ## Lizenz
 
