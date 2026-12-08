@@ -1,17 +1,17 @@
-# Einrichtung: GitHub Copilot für Studierende in VS Code
+# Einrichtung: GitHub Copilot für Studierende und Lehrende in VS Code
 
 Stand: 2026-12-08. Ziel: In VS Code (Copilot Chat, Modus **Agent**) mit den Sprachmodellen von **GitHub Copilot**
-arbeiten, über den kostenlosen Plan **Copilot Student**. Diese Anleitung ist für Studierende eine Alternative zur
-[KI:connect-Anleitung](ki-connect-vscode-einrichtung.md). Danach geht es mit den weiteren Anleitungen weiter, siehe
-[Übersicht](README.md).
+arbeiten. Studierende bekommen dafür kostenlos den Plan **Copilot Student**, Lehrende den Plan **Copilot Pro**.
+Diese Anleitung ist eine Alternative zur [KI:connect-Anleitung](ki-connect-vscode-einrichtung.md). Danach geht es mit
+den weiteren Anleitungen weiter, siehe [Übersicht](README.md).
 
 Legende:
 - 📄 `[n]` laut Dokumentation oder anderer Quelle, die Zahl verweist auf den Eintrag unter „Quellen“
 - 🔎 selbst getestet oder geprüft
 - ❓ nicht verifiziert bzw. nicht getestet
 
-**Entwurf:** Diese Anleitung ist noch nicht mit Studierenden durchlaufen. ❓ Rückmeldungen, wo etwas abweicht, sind
-willkommen.
+**Entwurf:** Diese Anleitung ist noch nicht mit Studierenden oder Lehrenden durchlaufen. ❓ Rückmeldungen, wo etwas
+abweicht, sind willkommen.
 
 ---
 
@@ -21,27 +21,30 @@ willkommen.
 |---|---|
 | Persönliches GitHub-Konto | Bewerbung bei GitHub Education und Anmeldung in VS Code |
 | Hochschul-E-Mail-Adresse | Nachweis der Zugehörigkeit zur Hochschule (siehe 2.1) |
-| Studiennachweis | z. B. Immatrikulationsbescheinigung mit aktuellem Datum (siehe 2.2) |
-| GitHub Education | Prüft den Studierendenstatus und schaltet die Vorteile frei |
+| Nachweis | Studierende z. B. Immatrikulationsbescheinigung, Lehrende ein Nachweis der Zugehörigkeit zur Hochschule (siehe 2.2) |
+| GitHub Education | Prüft den Status als Studierende oder Lehrende und schaltet die Vorteile frei |
 | Copilot Student | Kostenloser Copilot-Plan für bestätigte Studierende (siehe 2.3) |
+| Copilot Pro | Kostenlos für bestätigte Lehrende (siehe 2.4) |
 | VS Code | Copilot Chat im Modus **Agent** (siehe 3.) |
 
 ---
 
 ## 2. Zugang beantragen
 
-Der Zugang entsteht in zwei getrennten Schritten: Zuerst bestätigt GitHub Education den Studierendenstatus (2.2), danach
-wird Copilot Student aktiviert (2.3). 📄 [[1]](https://docs.github.com/de/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students)
+Der Zugang entsteht in zwei getrennten Schritten: Zuerst bestätigt GitHub Education den Status als Studierende oder
+Lehrende (2.2), danach wird Copilot aktiviert (Studierende 2.3, Lehrende 2.4). 📄 [[1]](https://docs.github.com/de/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students)
 
 ### 2.1 GitHub-Konto und Hochschul-E-Mail  📄
 
 Voraussetzungen laut GitHub: eingeschrieben an einer Hochschule, mindestens 13 Jahre alt, ein **persönliches**
 GitHub-Konto. 📄 [[2]](https://docs.github.com/de/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student)
+Für Lehrende gilt ebenfalls: ein persönliches GitHub-Konto. 📄 [[6]](https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher)
 
 1. Falls noch kein Konto vorhanden ist: auf [github.com](https://github.com) ein Konto anlegen.
-2. Die Hochschul-E-Mail-Adresse zum Konto hinzufügen (an der TH Köln `vorname.nachname@smail.th-koeln.de`):
-   [github.com/settings/emails](https://github.com/settings/emails) öffnen, unter
-   **Add email address** die Adresse eintragen und **Add** klicken. ❓
+2. Die Hochschul-E-Mail-Adresse zum Konto hinzufügen (Studierende der TH Köln:
+   `vorname.nachname@smail.th-koeln.de`; Lehrende: die dienstliche Adresse):
+   [github.com/settings/emails](https://github.com/settings/emails) öffnen, unter **Add email address** die Adresse
+   eintragen und **Add** klicken. ❓
 3. Den Bestätigungslink in der E-Mail an die Hochschul-Adresse öffnen.
 
 Hinweise:
@@ -57,20 +60,24 @@ Hinweise:
 1. Im Browser bei GitHub angemeldet [github.com/settings/education/benefits](https://github.com/settings/education/benefits) öffnen.
 2. Unter **GitHub Education** auf **Start an application** klicken (in der deutschen Dokumentation „Anwendung
    starten“).
-3. Das Formular ausfüllen und einen Studiennachweis beifügen.
+3. Das Formular ausfüllen und einen Nachweis beifügen. Lehrende bewerben sich auf demselben Weg.
+   📄 [[6]](https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher)
 4. Auf **Submit application** klicken.
 
-Als Nachweis akzeptiert GitHub zum Beispiel: 📄 [[2]](https://docs.github.com/de/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student)
+Als Nachweis für Studierende akzeptiert GitHub zum Beispiel: 📄 [[2]](https://docs.github.com/de/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student)
 - Foto des Studierendenausweises mit aktuellem Immatrikulationsdatum
 - Immatrikulationsbescheinigung
 - Kursplan oder Leistungsübersicht (Transkript)
+
+Lehrende brauchen Unterlagen, die ihre Zugehörigkeit zur Hochschule belegen; welche genau, nennt GitHub nicht.
+📄 [[6]](https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher)
 
 Hinweise:
 - Eine Bearbeitungsdauer nennt GitHub nicht.
 - Wird die E-Mail-Domäne der Hochschule nicht erkannt, empfiehlt GitHub, den GitHub-Education-Support zu kontaktieren
   (mit vollem Namen der Hochschule, Website und E-Mail-Domäne). 📄 [[2]](https://docs.github.com/de/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student)
 
-### 2.3 Copilot Student aktivieren  📄
+### 2.3 Studierende: Copilot Student aktivieren  📄
 
 📄 [[1]](https://docs.github.com/de/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students)
 
@@ -88,14 +95,33 @@ Hinweise:
 - GitHub prüft die Berechtigung jeden Monat neu. Endet das Studium, endet auch der kostenlose Zugang.
   📄 [[1]](https://docs.github.com/de/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students)
 
+### 2.4 Lehrende: Copilot Pro aktivieren  📄
+
+Bestätigte Lehrende bekommen **Copilot Pro** kostenlos. 📄 [[7]](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers)
+Bewerben können sich laut GitHub „educator, faculty member, or researcher“ mit einer überprüfbaren Hochschul-E-Mail-Adresse
+und einem Nachweis der Zugehörigkeit zur Hochschule. 📄 [[6]](https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher)
+
+1. Wie in 2.1 und 2.2 bei GitHub Education bewerben.
+2. Nach der Bestätigung oben rechts auf das eigene Profilbild klicken und **Copilot settings** öffnen.
+   📄 [[7]](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers)
+3. Auf der Seite **GitHub Copilot Pro** auf **Get access to GitHub Copilot** klicken.
+4. Die Copilot-Richtlinien nach Bedarf einstellen und **Save and complete** klicken.
+
+Hinweise:
+- Ob auch Beschäftigte ohne Lehre (z. B. Verwaltung, IT) berechtigt sind, sagt GitHub nicht. ❓
+- GitHub prüft die Berechtigung jeden Monat neu. Ein kostenlos gewährter Plan lässt sich nicht kündigen.
+  📄 [[7]](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers)
+- Anders als Copilot Student bietet Copilot Pro neben **Auto** auch eine Auswahl einzelner Modelle.
+  📄 [[4]](https://docs.github.com/de/copilot/get-started/plans)
+
 ---
 
 ## 3. Copilot in VS Code
 
 ### 3.1 In VS Code anmelden  📄
 
-Erst anmelden, wenn Copilot Student aktiviert ist (2.3). Ein Konto ohne Plan wird bei der Anmeldung in **Copilot Free**
-eingetragen. 📄 [[3]](https://code.visualstudio.com/docs/copilot/setup#_before-you-start)
+Erst anmelden, wenn Copilot Student (2.3) bzw. Copilot Pro (2.4) aktiviert ist. Ein Konto ohne Plan wird bei der
+Anmeldung in **Copilot Free** eingetragen. 📄 [[3]](https://code.visualstudio.com/docs/copilot/setup#_before-you-start)
 
 1. VS Code öffnen.
 2. In der Titelleiste auf **Sign In** klicken.\
@@ -118,14 +144,14 @@ Hinweise:
    📄 [[3]](https://code.visualstudio.com/docs/copilot/setup#_before-you-start)
 
 Hinweise:
-- Ob das Dashboard den Plan-Namen **Copilot Student** anzeigt, ist ❓ nicht geprüft. Den aktiven Plan zeigt auch
-  [github.com/settings/copilot](https://github.com/settings/copilot) im Browser. ❓
+- Ob das Dashboard den Plan-Namen (**Copilot Student** bzw. **Copilot Pro**) anzeigt, ist ❓ nicht geprüft. Den
+  aktiven Plan zeigt auch [github.com/settings/copilot](https://github.com/settings/copilot) im Browser. ❓
 - Steht dort **Copilot Free** oder ein Testzeitraum, siehe 4. Fehlersuche.
 
 ### 3.3 Modell im Chat auswählen  📄
 
 Copilot Student bietet die Modelle nur über die automatische Modellauswahl **Auto** an. Copilot wählt dann je Anfrage ein
-Modell aus. 📄 [[4]](https://docs.github.com/de/copilot/get-started/plans)
+Modell aus. Mit Copilot Pro lassen sich auch einzelne Modelle wählen; **Auto** funktioniert dort ebenso. 📄 [[4]](https://docs.github.com/de/copilot/get-started/plans)
 
 1. Chat öffnen und den Modus **Agent** wählen.
 2. Die Modellauswahl öffnen und **Auto** wählen.
@@ -151,7 +177,7 @@ Hinweise:
 | Es werden nur kostenpflichtige Pläne angeboten | Nichts kaufen, einige Tage warten und erneut versuchen; bleibt es so, den [GitHub-Support](https://support.github.com) kontaktieren 📄 [[1]](https://docs.github.com/de/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students) |
 | E-Mail-Domäne der Hochschule wird bei der Bewerbung nicht erkannt | GitHub-Education-Support kontaktieren (Name der Hochschule, Website, E-Mail-Domäne) 📄 [[2]](https://docs.github.com/de/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student) |
 | VS Code ist mit dem falschen GitHub-Konto angemeldet | Menü **Accounts** → Konto → **Sign Out**, dann neu anmelden (3.1) 📄 [[3]](https://code.visualstudio.com/docs/copilot/setup#_use-a-different-github-account-with-copilot) |
-| In der Modellauswahl steht nur **Auto** | Kein Fehler: Copilot Student bietet die Modelle nur über **Auto** an 📄 [[4]](https://docs.github.com/de/copilot/get-started/plans) |
+| In der Modellauswahl steht nur **Auto** | Mit Copilot Student kein Fehler: Der Plan bietet die Modelle nur über **Auto** an. Mit Copilot Pro in 3.2 prüfen, ob wirklich Copilot Pro aktiv ist 📄 [[4]](https://docs.github.com/de/copilot/get-started/plans) |
 
 ---
 
@@ -162,3 +188,5 @@ Hinweise:
 - [3] VS Code Docs: Set up GitHub Copilot in VS Code – https://code.visualstudio.com/docs/copilot/setup
 - [4] GitHub Docs: Pläne für GitHub Copilot – https://docs.github.com/de/copilot/get-started/plans
 - [5] VS Code Docs: Auto model selection – https://code.visualstudio.com/docs/agent-customization/automatic-model-selection
+- [6] GitHub Docs: Apply to GitHub Education as a teacher – https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher
+- [7] GitHub Docs: Access Copilot Pro for free as a teacher or open source maintainer – https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers
