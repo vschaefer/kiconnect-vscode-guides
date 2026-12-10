@@ -27,7 +27,7 @@ Benutzermenü. An anderen Hochschulen kann das abweichen.
 ## Stand
 
 - KI:connect und Colab: auf macOS vollständig durchlaufen (2026-12-01).
-- Figma: auf macOS eingerichtet und erprobt (Stand 2026-11-24).
+- Figma: auf macOS durchlaufen (2026-12-10).
 - GitHub Copilot: Entwurf (2026-12-08), noch nicht mit Studierenden oder Lehrenden durchlaufen.
 - **Windows: in allen Anleitungen nicht getestet.**
 

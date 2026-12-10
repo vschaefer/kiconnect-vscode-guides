@@ -1,6 +1,6 @@
 # Einrichtung: Figma mit dem Figma-MCP-Server aus VS Code steuern
 
-Stand: 2026-11-24. Ziel: In VS Code (Copilot Chat, Modus **Agent**) mit einem Sprachmodell von
+Stand: 2026-12-10. Ziel: In VS Code (Copilot Chat, Modus **Agent**) mit einem Sprachmodell von
 **KI:connect.nrw** (in dieser Anleitung GPT-5.5) den Figma-MCP-Server `https://mcp.figma.com/mcp` steuern,
 um Styleguides, Pattern-Bibliotheken und Designs in Figma zu erstellen.
 
@@ -12,7 +12,11 @@ Alternative für Studierende und Lehrende: GitHub Copilot nach der
 
 Legende:
 - 📄 `[n]` laut Dokumentation, die Zahl verweist auf den Eintrag unter „Quellen“
+- 🔎 selbst getestet (2026-12-10, macOS)
 - ❓ nicht verifiziert bzw. nicht getestet
+
+Die Einrichtung (Kapitel 2.1 und 2.2) wurde am 2026-12-10 auf macOS durchlaufen und funktionierte wie beschrieben. 🔎
+Alle Schritte für **Windows** sind ❓ nicht getestet.
 
 ---
 
@@ -20,46 +24,86 @@ Legende:
 
 | Baustein | Zweck |
 |---|---|
-| VS Code ab 1.122 | Agent-Plugins und MCP-Server |
+| VS Code (aktuelle Version) | MCP-Server |
+| GitHub Copilot im GitHub-Konto aktiviert | Voraussetzung für MCP in VS Code laut Figma 📄 [[4]](https://github.com/figma/mcp-server-guide#vs-code) |
 | Sprachmodell über KI:connect.nrw | eingerichtet nach der [KI:connect-Anleitung](ki-connect-vscode-einrichtung.md) |
-| Figma-Konto | Zugang zu Figma und eine Entwurfsdatei zum Testen (siehe 4.1) |
-| Figma-Plugin (Skills + Server) | Skills mit Plugin-API-Regeln (`figma-use`, `figma-generate-library`, …) und der Figma-MCP-Server |
-| Figma-MCP-Server (remote) | Werkzeuge: `use_figma`, `get_metadata`, `get_screenshot`, … (48 Tools) |
+| Figma-Konto | Zugang zu Figma und eine Entwurfsdatei zum Testen (siehe 4.1); Kontingent beachten (siehe 1.1) |
+| Figma-MCP-Server (remote) | Werkzeuge: `use_figma`, `get_design_context`, `get_metadata`, `get_screenshot`, … |
 | `.github/copilot-instructions.md` | Arbeitsregeln für den Agenten (siehe Kapitel 3) |
+
+### 1.1 Kontingent und Kosten  📄 [[4]](https://github.com/figma/mcp-server-guide#figma-mcp-server-guide)
+
+- Konten mit **Starter**-Plan sowie **View**- oder **Collab**-Seats in bezahlten Plänen: höchstens **6 Tool-Aufrufe
+  pro Monat**. Das reicht nur zum Ausprobieren.
+- **Dev**- oder **Full**-Seat in den Plänen Professional, Organization oder Enterprise: Begrenzung pro Minute
+  (wie Tier 1 der Figma-REST-API).
+- Die Grenzen gelten für Werkzeuge, die aus Figma **lesen** (z. B. `get_metadata`, `get_screenshot`). Werkzeuge, die
+  in Figma **schreiben**, sind ausgenommen.
+- Das Schreiben auf die Arbeitsfläche („Write to the canvas“) geht nur mit dem Remote-Server und ist während der
+  Beta-Phase kostenlos. Figma kündigt an, es später nach Nutzung abzurechnen.
+- Welcher Seat mit dem Figma-Bildungsplan (Education) verbunden ist, ist ❓ nicht geprüft.
 
 ---
 
-## 2. Figma-Plugin und Figma-MCP-Server
+## 2. Figma-MCP-Server
 
-### 2.1 Plugin installieren (bringt Skills und den Figma-Server mit)  📄 [[3]](https://code.visualstudio.com/docs/agent-customization/agent-plugins#_install-a-plugin-from-source)
+### 2.1 Server hinzufügen  🔎 📄 [[4]](https://github.com/figma/mcp-server-guide#vs-code), [[3]](https://code.visualstudio.com/docs/copilot/chat/mcp-servers)
 
-1. Befehlspalette (macOS `Cmd+Shift+P`, Windows `Strg+Shift+P`) → **Chat: Install Plugin from Source**.
-2. Als Quelle `https://github.com/figma/mcp-server-guide` eintragen ([[4]](https://github.com/figma/mcp-server-guide)) und den Bereich **User** wählen.
-3. Prüfen: Befehlspalette (macOS `Cmd+Shift+P`, Windows `Strg+Shift+P`) → **Chat: Open Customizations** → **Skills**. Dort erscheinen `figma-use`,
-   `figma-generate-library`, `figma-generate-design`, …
+1. Befehlspalette (macOS `Cmd+Shift+P`, Windows `Strg+Shift+P`) → **MCP: Add Server**.
+2. **HTTP** wählen.
+3. Die Server-Adresse `https://mcp.figma.com/mcp` in das Eingabefeld einfügen und mit `Enter` bestätigen.
+4. Als Server-ID `figma` eingeben.
+5. Wählen, ob der Server **global** (für alle Projekte) oder nur für den aktuellen **Workspace** gilt.
+   Empfehlung: global.
+6. VS Code öffnet danach die Datei `mcp.json`. Sie muss diesen Eintrag enthalten:
 
-Hinweis: Wird das Plugin deinstalliert, verschwinden die Skills mit.
+   ```json
+   {
+     "servers": {
+       "figma": {
+         "type": "http",
+         "url": "https://mcp.figma.com/mcp"
+       }
+     }
+   }
+   ```
 
-### 2.2 Server einschalten (wichtig: Schalter unter „Tools“)
+   Stehen dort schon andere Server (z. B. `colab-mcp`), bleiben sie erhalten. `figma` steht dann als weiterer Eintrag
+   unter `servers`.
 
-1. Befehlspalette (macOS `Cmd+Shift+P`, Windows `Strg+Shift+P`) → **Chat: Open Customizations** → **MCP Servers** öffnen. 📄 [[1]](https://code.visualstudio.com/docs/agent-customization/mcp-servers#_manage-an-existing-server)
-2. Sicherstellen, dass **genau ein** Eintrag `figma` eingeschaltet ist.
-3. Zu **Tools** wechseln und die Gruppe `figma` mit dem **Schalter einschalten**.
-4. Im Chat eine Nachricht senden. Beim ersten Aufruf öffnet sich ggf. der Browser: Figma-Anmeldung
-   bestätigen („Allow access“).
+### 2.2 Anmelden und prüfen  🔎
+
+1. Chat öffnen (macOS `Ctrl+Cmd+I`, Windows `Strg+Alt+I`) und den Modus **Agent** wählen. 📄 [[4]](https://github.com/figma/mcp-server-guide#vs-code)
+2. Eine Nachricht senden. Der Server startet dabei von selbst. 📄 [[2]](https://code.visualstudio.com/docs/agents/run/manage-mcp-servers#_automatically-start-mcp-servers)
+   Beim ersten Start öffnet sich der Browser: bei Figma anmelden und den Zugriff erlauben („Allow access“).
+3. Prüfen: Im Chat-Eingabefeld `#get_design_context` tippen. Erscheint das Werkzeug in der Vorschlagsliste, ist der
+   Server verbunden. Erscheint nichts, VS Code neu starten. 📄 [[4]](https://github.com/figma/mcp-server-guide#vs-code)
+4. Befehlspalette → **Chat: Open Customizations** → **Tools**: Die Gruppe `figma` muss **eingeschaltet** sein.
+   📄 [[7]](https://code.visualstudio.com/docs/agents/run/tools#_manage-available-tools)
 
 Hinweise:
-- Zwei Einträge `figma` gleichzeitig führen zu doppelten Tools.
+- Zwei Einträge `figma` gleichzeitig führen zu doppelten Tools. Übersicht: Befehlspalette → **Chat: Open
+  Customizations** → **MCP Servers**. 📄 [[1]](https://code.visualstudio.com/docs/agent-customization/mcp-servers#_manage-an-existing-server)
 - Ohne den Schalter unter **Tools** bekommt der Agent keine Figma-Tools und meldet „keine Figma-MCP-Tools
   verfügbar“.
-- Der Server startet automatisch, sobald du im Chat eine Nachricht sendest. Ein manueller Start ist
-  nicht nötig. 📄 [[2]](https://code.visualstudio.com/docs/agents/run/manage-mcp-servers#_automatically-start-mcp-servers)
 
 Protokoll ansehen (bei Bedarf):
 1. Befehlspalette (macOS `Cmd+Shift+P`, Windows `Strg+Shift+P`) → **Chat: Open Customizations** → **MCP Servers**.
 2. Beim Eintrag `figma` auf die drei Punkte (⋯) klicken.
 3. **Show Output** wählen.
-4. Unten öffnet sich „Output“ mit dem Serverprotokoll (dort steht z. B. „Discovered 48 tools“).
+4. Unten öffnet sich „Output“ mit dem Serverprotokoll (dort steht z. B. „Discovered … tools“).
+
+### 2.3 Skills (optional)  ❓
+
+Die Figma-Skills (`figma-use`, `figma-generate-library`, `figma-generate-design`, …) enthalten Regeln für das
+Schreiben in Figma. Die offizielle Anleitung richtet in VS Code nur den Server ein, ohne Skills.
+📄 [[4]](https://github.com/figma/mcp-server-guide#vs-code) Der Figma-Server stellt sie aber als MCP-Ressourcen bereit (z. B. `skill://figma/figma-use/SKILL.md`). ❓ In VS Code nicht getestet.
+
+So lässt sich ein Skill dem Chat mitgeben ❓:
+1. Im Chat auf **Add Context…** (Büroklammer) klicken → **MCP Resources…**.
+2. Den Eintrag `figma-use` (bzw. `figma-generate-library`) wählen.
+
+Ohne Skills funktioniert der Server ebenfalls. Die Regeln in Kapitel 3 decken die häufigsten Fehlerquellen ab.
 
 ---
 
@@ -86,9 +130,12 @@ Diese Regeln gelten für Aufgaben, bei denen du in Figma liest oder schreibst
 (Styleguides, Pattern-Bibliotheken, Designs). Passe sie an dein Projekt an.
 
 ## Vor jedem Schreibzugriff
-- Lade vor jedem Aufruf von `use_figma` den Skill `figma-use`. Für den Aufbau
-  einer Bibliothek zusätzlich `figma-generate-library`, für Screens und Ansichten
-  `figma-generate-design`.
+- Lies vor jedem Aufruf von `use_figma` den Skill `figma-use`, wenn er dir
+  vorliegt (als Skill oder als MCP-Ressource des Figma-Servers, z. B.
+  `skill://figma/figma-use/SKILL.md`). Für den Aufbau einer Bibliothek
+  zusätzlich `figma-generate-library`, für Screens und Ansichten
+  `figma-generate-design`. Liegt er nicht vor, sag es kurz und halte dich an
+  die Regeln in dieser Datei.
 - Arbeite nur in der Datei oder Auswahl, die ich per Link nenne. Fehlt der Link,
   frage danach.
 - Prüfe zuerst, was die Datei schon enthält (Seiten, Variablen, Komponenten,
@@ -172,6 +219,8 @@ Hinweise:
 
 Hinweise:
 - Eine plausible Antwort ohne Aufruf beweist nichts.
+- `get_metadata` liest aus Figma und zählt zum Kontingent (siehe 1.1). Mit Starter-Plan oder View-/Collab-Seat
+  sind nur 6 Aufrufe pro Monat möglich.
 - Bestätigtes Ergebnis für eine leere Testdatei: `<canvas id="0:1" name="Page 1" x="0" y="0" width="0" height="0" />`.
 
 ### 4.2 Erster Schreibtest (in einer Entwurfsdatei)
@@ -180,7 +229,7 @@ Hinweise:
 2. Neue Chat-Sitzung öffnen (Modus **Agent**, Modell GPT-5.5 (KI:connect)) und diese Aufgabe stellen.
    `[FIGMA-DATEI-URL]` durch den Link der Entwurfsdatei ersetzen:
 
-   > Lies zuerst die Skills figma-use und figma-generate-library. Arbeite nur in dieser Datei: [FIGMA-DATEI-URL].
+   > Lies zuerst die Skills figma-use und figma-generate-library, falls sie dir vorliegen. Arbeite nur in dieser Datei: [FIGMA-DATEI-URL].
    > Lege eine Variablen-Collection „Primitives“ mit fünf Farben an und auf einer Seite „Styleguide“
    > einen Frame mit je einem Farbfeld pro Variable. Gehe in kleinen Schritten vor und prüfe das
    > Ergebnis mit get_screenshot.
@@ -196,9 +245,9 @@ Fehler beim Sprachmodell (`400`, `429`, Modell fehlt): siehe [KI:connect-Anleitu
 
 | Symptom | Ursache / Maßnahme |
 |---|---|
-| Plugin-Link: „not found in the GitHub Feed“ | In der Befehlspalette (macOS `Cmd+Shift+P`, Windows `Strg+Shift+P`) **Chat: Install Plugin from Source** mit dem Repo-Link nutzen |
-| Skills verschwunden | Plugin wurde deinstalliert; Plugin neu installieren (2.1) |
+| `#get_design_context` erscheint nicht | VS Code neu starten 📄 [[4]](https://github.com/figma/mcp-server-guide#vs-code); Eintrag in `mcp.json` prüfen (2.1) |
 | Agent: „keine Figma-Tools verfügbar“ | Schalter `figma` unter **Tools** einschalten; nur ein `figma`-Server aktiv; neue Chat-Sitzung |
+| Rate-Limit-Meldung bei Lese-Werkzeugen | Kontingent des Figma-Kontos erschöpft (siehe 1.1) |
 | Warnung „model only supports 128 tools“ | Nicht benötigte Tool-Gruppen ausschalten (siehe 5.1 unten) |
 | Server-Eintrag steht auf „Disabled (Globally/Workspace)“ | Schalter einschalten; Zustand wird unter dem Servernamen gespeichert ❓ |
 | OAuth-/Anmeldefehler (401/403) im Protokoll | Anmeldung wiederholen; Meldung notieren. Forenberichte zeigen 403 bei der Client-Registrierung einzelner Programme ❓ |
@@ -220,7 +269,7 @@ viele Eingabe-Tokens (im Test ca. 165K für eine kleine Anfrage).
 3. `figma` bleibt komplett eingeschaltet.
 4. Neue Chat-Sitzung öffnen und den Funktionstest (4.1) wiederholen. Die Warnung muss verschwunden sein.
 
-Hinweis: Ob alle 48 Figma-Tools ankommen (insbesondere `use_figma`), zeigt sich spätestens beim
+Hinweis: Ob alle Figma-Tools ankommen (insbesondere `use_figma`), zeigt sich spätestens beim
 Schreibtest. ❓
 
 ---
@@ -229,8 +278,8 @@ Schreibtest. ❓
 
 - [1] Add and manage MCP servers, „Manage an existing server“ – https://code.visualstudio.com/docs/agent-customization/mcp-servers#_manage-an-existing-server
 - [2] Manage and troubleshoot MCP servers, „Automatically start MCP servers“ – https://code.visualstudio.com/docs/agents/run/manage-mcp-servers#_automatically-start-mcp-servers
-- [3] Agent plugins, „Install a plugin from source“ – https://code.visualstudio.com/docs/agent-customization/agent-plugins#_install-a-plugin-from-source
-- [4] Figma MCP Server Guide – https://github.com/figma/mcp-server-guide
+- [3] Use MCP servers in VS Code – https://code.visualstudio.com/docs/copilot/chat/mcp-servers
+- [4] Figma MCP Server Guide (abgerufen 2026-12-10) – https://github.com/figma/mcp-server-guide
 - [5] Custom instructions, „Get started with project instructions“ – https://code.visualstudio.com/docs/agent-customization/custom-instructions#_get-started-with-project-instructions
   und „Verify your instructions“ – https://code.visualstudio.com/docs/agent-customization/custom-instructions#_verify-your-instructions
 - [6] Choose an agent harness (Ende des Local-Harness im Februar 2027) – https://code.visualstudio.com/docs/agents/run/agent-harnesses#_can-i-keep-the-local-harness-available-while-migrating
